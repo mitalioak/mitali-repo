@@ -5,7 +5,31 @@
   font-display:swap;
 }
 
+@font-face{
+  font-family:"Pinyon Script";
+  src:url("../fonts/pinyon-script.woff2") format("woff2");
+  font-display:swap;
+}
+@font-face{
+  font-family:"Guarantia";
+  src:url("../fonts/guarantia.otf") format("opentype");
+  /* The personal-use file shows a watermark for digits, so digits use the next
+     font. Delete the next line after installing the licensed full version. */
+  unicode-range:U+0000-002F,U+003A-10FFFF;
+  font-display:swap;
+}
+
+@font-face{
+  font-family:"New Icon Script";
+  src:url("../fonts/new-icon-script.otf") format("opentype");
+  font-display:swap;
+}
+
 :root{
+  --display:"the-seasons","Gilda Display",Georgia,serif;  /* "the-seasons" comes from Adobe Fonts */
+  --serif:"Gilda Display",Georgia,serif;
+  --script:"New Icon Script",cursive;
+  --brush:"Guarantia","Gilda Display",cursive;
   --cream:#EFF3C4;
   --maroon:#730F0F;
   --gutter:clamp(20px,5.6vw,75px);
@@ -29,12 +53,19 @@ section{position:relative;overflow:clip;isolation:isolate}
 .cream{background:var(--cream);color:var(--maroon)}
 .maroon{background:var(--maroon);color:var(--cream)}
 .wrap{max-width:1350px;margin-inline:auto;padding-inline:var(--gutter)}
-.title img{margin-inline:auto}
 
-/* Script lines: each word is its own drawing, so the line can wrap on a phone */
-.words{display:flex;flex-wrap:wrap;column-gap:0}
-.words img{height:100%;width:auto;max-width:none;flex:none}
-.words span{display:block;height:var(--h)}
+/* Lettering: real text in three faces. Headings scale with their own box (cqi),
+   so they keep the same proportions on every screen width. */
+h1,h2,h3{font-weight:400;font-size:inherit}
+.script{font-family:var(--script);line-height:1}
+.caps{font-family:var(--display);text-transform:uppercase;line-height:1.1}
+.couple .names,.frame h2{font-family:var(--display)}
+.title{container-type:inline-size;margin-inline:auto;text-align:center}
+.title span{display:block;white-space:nowrap}
+.title .script{position:relative;margin-bottom:-.24em}
+.person,.what,.label,.vow,.together,.song{font-family:var(--brush);line-height:1.3}
+.person,.what,.label{display:block}
+.vow,.together{text-wrap:balance}
 
 /* ---------- 1. Cover ---------- */
 .cover{background:#000;color:var(--cream);height:56.25vw;min-height:600px;max-height:100vh;max-height:100svh}
@@ -42,12 +73,13 @@ section{position:relative;overflow:clip;isolation:isolate}
 .cover picture img{object-fit:cover;object-position:50% 30%}
 .cover .wrap{position:relative;height:100%}
 .ganesha{position:absolute;top:10%;left:50%;width:62px;translate:-50% 0}
-.couple{position:absolute;top:40.5%;left:50%;width:min(965px,91vw);translate:-50% 0}
-.couple .names{width:100%}
-.couple .married{width:46.5%;margin:.2% auto 0}
+.couple{container-type:inline-size;text-align:center;position:absolute;top:40.5%;left:50%;width:min(965px,91vw);translate:-50% 0}
+.couple .names{display:block;white-space:nowrap;text-transform:uppercase;line-height:1.1}
+.couple .married{display:block;white-space:nowrap;margin-top:-.25em}
 .cover .when{position:absolute;left:var(--gutter);right:var(--gutter);bottom:10.5%;display:flex;justify-content:space-between;align-items:center}
-.when .date{width:263px}
-.when .time{width:470px}
+.when span{display:block;white-space:nowrap;text-align:center}
+.when .date{width:263px;font-size:28.90px}
+.when .time{width:470px;font-size:28.86px}
 
 /* ---------- 2. Venue film ---------- */
 .film{padding-block:var(--gutter)}
@@ -59,65 +91,64 @@ section{position:relative;overflow:clip;isolation:isolate}
 .frame .hotel{position:absolute;top:10%;left:13.9%;width:72.2%;height:80.2%;object-fit:cover}
 .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(#1a140800 18%,#1a140899 50%,#1a140800 82%)}
 .frame.has-hotel::after{background:linear-gradient(#1a140826,#1a1408a6 50%,#1a140826)}
-.frame h2{position:absolute;z-index:1;inset:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;column-gap:1.1%;padding-inline:3%}
-.frame h2 img{height:auto;width:calc(var(--w)*1% * .2105)}
+.frame h2{position:absolute;z-index:1;inset:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;column-gap:2cqi;padding-inline:3%;container-type:size;line-height:1.15}
+.frame h2 span{font-size:6.6cqi}
 
 /* ---------- 3. Story ---------- */
 .story{padding-block:var(--gutter)}
 .story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3.4vw,46px);align-items:center}
-.story .title img{width:264px}
+.story .title{width:min(264px,100%)}
 .story .copy{margin-top:clamp(28px,4vw,56px)}
-.song{display:inline-block;height:1.16em;width:auto;vertical-align:-.2em;margin-right:.06em}
-.story .words{--h:32.4px;margin-top:20px}
+.song{font-family:"the-seasons","Pinyon Script",cursive;font-style:italic;font-synthesis:none;font-size:1.5em;line-height:.8;white-space:nowrap}
+.story .vow{margin-top:24px;font-size:clamp(19px,.9vw + 15px,28px)}
 .story .photo{width:100%;aspect-ratio:572/602;object-fit:cover}
 
 /* ---------- 4. The wedding of ---------- */
 .couple-names{padding-block:64px 92px;min-height:760px;text-align:center}
-.couple-names .title img{width:531px}
+.couple-names .title{width:min(531px,100%)}
 .lotus{position:absolute;z-index:-1;bottom:0;height:86%;width:auto;max-width:none;opacity:.8}
 .lotus.l{left:0}.lotus.r{right:0;scale:-1 1}
 .crane{position:absolute;bottom:0;z-index:0}
 .crane.l{left:4.2%;width:min(118px,9vw)}
 .crane.r{right:.8%;width:min(312px,23vw)}
-.person{width:auto;margin:0 auto 12px}
+.person{margin:0 auto 4px;font-size:clamp(46px,4vw,58px);line-height:1.25}
 .person-h{margin-top:52px}
-.person.n{height:60px}.person.m{height:60px}
-.amp{width:46px;margin:26px auto -26px}
+.amp{font-size:38px;margin:22px auto -30px}
 .parents{font-size:var(--large);line-height:1.28;text-wrap:balance}
 .couple-names .parents{max-width:860px;margin-inline:auto}
 
 /* ---------- 5. Regards ---------- */
 .regards{padding-block:104px 170px;text-align:center}
-.regards .title img{width:979px}
+.regards .title{width:min(979px,100%)}
 .vine{position:absolute;z-index:-1;bottom:0;opacity:.24;max-width:none}
 .vine.l{left:1.4%;width:41.5%}.vine.r{right:1.4%;width:41.5%;scale:-1 1}
 .vine.c{left:50%;width:25.9%;translate:-50% 0}
 .family{margin-top:96px;font-size:clamp(20px,1.75vw + 14px,39px);line-height:1.45}
-.regards .words{--h:48px;justify-content:center;margin-top:84px}
+.together{max-width:900px;margin:84px auto 0;font-size:clamp(25px,2vw + 16px,42px);line-height:1.4}
 
 /* ---------- 6. Timeline ---------- */
 .timeline{padding-block:150px 160px}
 .timeline .wrap{display:grid;grid-template-columns:395px 1fr;gap:80px;align-items:center}
-.timeline .title img{width:395px}
+.timeline .title{width:min(395px,100%)}
 .timeline ol{list-style:none;padding:0}
 .timeline li{display:grid;grid-template-columns:136px 1fr;padding-block:26px 30px}
 .timeline li+li{border-top:1.5px dotted}
 .timeline time{font-size:27px;line-height:1.06;padding-top:3px}
-.timeline .what{height:30px;width:auto;margin-bottom:8px}
+.timeline .what{font-size:27px;margin-bottom:6px}
 .timeline p{font-size:20px;line-height:1.32}
 
 /* ---------- 7. Details ---------- */
 .details{padding-block:110px 64px;text-align:center}
-.details .title img{width:739px}
+.details .title{width:min(739px,100%)}
 .details ul{list-style:none;padding:0;margin-top:74px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .details .icon{height:99px;width:auto;margin-inline:auto}
-.details .label{height:34px;width:auto;margin:48px auto 38px}
+.details .label{font-size:30px;margin:44px auto 32px}
 .details .big{font-size:var(--large);line-height:1.28}
 .details .small{font-size:clamp(18px,1vw + 12px,25px);line-height:1.3}
 
 /* ---------- 8. RSVP ---------- */
 .rsvp{padding-block:150px 130px;text-align:center}
-.rsvp .title img{width:855px}
+.rsvp .title{width:min(855px,100%)}
 .rsvp .ask{margin-top:84px;font-size:var(--large);line-height:1.3}
 .rsvp strong{font-weight:400;-webkit-text-stroke:.022em currentColor}
 .button{display:inline-block;margin-top:58px;padding:16px 40px 18px;border-radius:99px;background:var(--maroon);color:var(--cream);font-size:22px;line-height:1.2;transition:background .2s}
@@ -125,8 +156,31 @@ section{position:relative;overflow:clip;isolation:isolate}
 
 /* ---------- 9. Letter ---------- */
 .letter{padding-block:108px 150px;text-align:center}
-.letter .title img{width:517px}
+.letter .title{width:min(517px,100%)}
 .letter p{max-width:980px;text-wrap:pretty;margin:44px auto 0;font-size:var(--large);line-height:1.3}
+
+/* ---------- Heading sizes ---------- */
+.couple .names{font-size:11.23cqi}
+.couple .married{font-size:5.85cqi}
+.t-story{font-size:27.84cqi}
+.title .script:has(+ .t-story){font-size:27.74cqi}
+.t-wedding-of{font-size:14.44cqi}
+.title .script:has(+ .t-wedding-of){font-size:15.41cqi}
+.t-warm-regards{font-size:7.98cqi}
+.title .script:has(+ .t-warm-regards){font-size:8.47cqi}
+.t-timeline{font-size:18.75cqi}
+.title .script:has(+ .t-timeline){font-size:19.66cqi}
+.t-details{font-size:10.24cqi}
+.title .script:has(+ .t-details){font-size:11.16cqi}
+.t-blessings{font-size:9.06cqi}
+.title .script:has(+ .t-blessings){font-size:9.28cqi}
+.t-baba{font-size:12.93cqi}
+.title .script:has(+ .t-baba){font-size:15.32cqi}
+
+/* The numbers in the vow are drawings, sized to sit on the Guarantia baseline */
+.vow img{display:inline-block;max-width:none}
+.vow .n29th{height:1.253em;width:auto;vertical-align:-0.323em}
+.vow .n2027{height:1.253em;width:auto;vertical-align:-0.323em}
 
 /* ---------- Entrance: rise and fade, only when JS is running ---------- */
 .js .rise{opacity:0;transform:translateY(34px)}
@@ -135,7 +189,7 @@ section{position:relative;overflow:clip;isolation:isolate}
 /* ---------- Tablet ---------- */
 @media (max-width:1100px){
   .timeline .wrap{grid-template-columns:minmax(0,300px) 1fr;gap:44px}
-  .when .date{width:24vw}.when .time{width:43vw}
+  .when .date{width:24vw;font-size:2.64vw}.when .time{width:43vw;font-size:2.64vw}
   .couple-names{min-height:0}
   .lotus{height:auto;width:44%}
 }
@@ -147,60 +201,56 @@ section{position:relative;overflow:clip;isolation:isolate}
   .ganesha{top:12.5%;width:13.4vw;max-width:72px}
   .couple{top:38%;width:91.5vw}
   .cover .when{flex-direction:column;gap:5.2vw;bottom:13%}
-  .when .date{width:48vw}.when .time{width:84vw}
+  .when .date{width:48vw;font-size:5.28vw}.when .time{width:84vw;font-size:5.16vw}
 
   .film{padding-block:60px}
   .frame{aspect-ratio:1/1.3}
   .frame .hotel{top:21%;left:5%;width:90%;height:auto}
-  .frame h2{align-content:center;row-gap:2%;column-gap:4%;flex-direction:row}
-  .frame h2 img{width:calc(var(--w)*1% * .48)}
-  .frame.has-hotel h2{align-content:end;padding-bottom:13%;row-gap:0;column-gap:2%}
-  .frame.has-hotel h2 img{width:calc(var(--w)*1% * .335)}
-  .frame.has-hotel::after{background:linear-gradient(#1a140800 45%,#1a1408b3 76%)}
+  .frame h2{row-gap:2%;column-gap:4cqi}
+  .frame h2 span:nth-child(3){flex-basis:100%;text-align:center}
+  .frame h2 span{font-size:14.5cqi}
 
   .story{padding-block:74px 64px}
   .story .wrap{grid-template-columns:1fr;gap:40px}
-  .story .title img{width:47vw}
-  .story .words{--h:min(7vw,32px);margin-top:20px}
+  .story .title{width:47vw}
 
   .couple-names{padding-block:66px 53vw}
   .couple-names .parents{font-size:min(4.9vw,30px)}
-  .couple-names .title img{width:74vw}
+  .couple-names .title{width:74vw}
   .lotus{width:58%;height:auto;bottom:4%;opacity:.7}
   .lotus.l{left:-9%}.lotus.r{right:-9%}
   .person-h{margin-top:38px}
-  .person.n,.person.m{height:54px}
-  .amp{margin:24px auto -16px}
+  .amp{margin:18px auto -20px}
   .crane.l{left:7%;width:17vw}.crane.r{right:3%;width:43vw}
 
   .regards{padding-block:78px 96px}
-  .regards .title img{width:88vw}
+  .regards .title{width:88vw}
   .family{margin-top:44px;line-height:1.3;font-size:min(4.9vw,32px)}
   .family br{display:none}.family span{display:block;text-wrap:balance}.family span{margin-top:13px}
-  .regards .words{--h:min(10.2vw,46px);margin-top:40px}
+  .together{margin-top:40px;font-size:min(7vw,36px)}
   .vine.l{left:-16%;width:76%}.vine.r{right:-16%;width:76%}.vine.c{width:54%}
 
   .timeline{padding-block:74px 66px}
   .timeline .wrap{grid-template-columns:1fr;gap:34px}
-  .timeline .title img{width:70vw}
+  .timeline .title{width:70vw}
   .timeline li{grid-template-columns:1fr;gap:18px;padding-block:24px 26px}
   .timeline time{font-size:22px;padding:0}
   .timeline time br{display:none}
   .timeline p{font-size:17.5px}
 
   .details{padding-block:80px 74px}
-  .details .title img{width:90vw}
+  .details .title{width:90vw}
   .details ul{grid-template-columns:1fr;gap:50px;margin-top:52px}
   .details .icon{height:88px}
-  .details .label{height:33px;margin:24px auto 18px}
+  .details .label{font-size:29px;margin:20px auto 14px}
 
   .rsvp{padding-block:92px 96px}
-  .rsvp .title img{width:90vw}
+  .rsvp .title{width:90vw}
   .rsvp .ask{margin-top:44px}
   .button{margin-top:34px;font-size:20px;padding:15px 34px 17px}
 
   .letter{padding-block:84px 96px}
-  .letter .title img{width:90vw}
+  .letter .title{width:90vw}
   .letter p{margin-top:34px;line-height:1.42}
 }
 
