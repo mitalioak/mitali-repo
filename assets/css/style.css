@@ -70,7 +70,7 @@ h1,h2,h3{font-weight:400;font-size:inherit}
 /* ---------- 1. Cover ---------- */
 .cover{background:#000;color:var(--cream);height:56.25vw;min-height:600px;max-height:100vh;max-height:100svh}
 .cover picture,.cover picture img{position:absolute;inset:0;width:100%;height:100%}
-.cover picture img{object-fit:cover;object-position:50% 30%}
+.cover picture img{object-fit:cover;object-position:50% 30%;opacity:.20}
 .cover .wrap{position:relative;height:100%}
 .ganesha{position:absolute;top:10%;left:50%;width:62px;translate:-50% 0}
 .couple{container-type:inline-size;text-align:center;position:absolute;top:40.5%;left:50%;width:min(965px,91vw);translate:-50% 0}
